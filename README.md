@@ -1,95 +1,85 @@
 # Banking Management System (Java Web)
 
-A complete Banking Management System built with **Servlet + JSP + SQLite** following the **MVC** architecture. No Spring, no Hibernate.
+A complete Banking Management System built as an **Eclipse Dynamic Web
+Project** with **Servlet + JSP + SQLite** following the **MVC** architecture.
+No Spring, no Hibernate, no Maven.
 
 ## Tech Stack
 
 - Java 8+
-- Jakarta Servlet 3.x (`javax.servlet`)
-- JSP + JSTL
-- SQLite via `sqlite-jdbc` (bundled in `WEB-INF/lib/`)
+- Jakarta Servlet 3.x / 4.0 (`javax.servlet`)
+- JSP + JSTL 1.2
+- SQLite via `sqlite-jdbc` (drop the JAR into `WebContent/WEB-INF/lib/`)
 - Bootstrap 5 (CDN)
 - Apache Tomcat 9.0
 
-## Project Structure
+## Project Structure (Eclipse Dynamic Web Project)
 
 ```
 Banking_Management_System_JAVA_WEB/
-├── pom.xml                              # Optional Maven build (produces .war)
-├── README.md
-├── lib/                                 # Drop sqlite-jdbc.jar here for IDE classpath
-└── src/main/
-    ├── java/
-    │   ├── model/                       # Plain POJOs
-    │   │   ├── Employee.java
-    │   │   ├── Customer.java
-    │   │   ├── Transaction.java
-    │   │   ├── Loan.java
-    │   │   ├── BankAccount.java         # Module 7 inheritance
-    │   │   ├── SavingsAccount.java
-    │   │   └── CheckingAccount.java
-    │   ├── dao/                         # JDBC DAOs
-    │   │   ├── EmployeeDAO.java
-    │   │   ├── CustomerDAO.java
-    │   │   ├── TransactionDAO.java
-    │   │   └── LoanDAO.java
-    │   ├── servlet/                     # Controllers
-    │   │   ├── EmployeeRegisterServlet.java
-    │   │   ├── EmployeeLoginServlet.java
-    │   │   ├── LogoutServlet.java
-    │   │   ├── CustomerServlet.java     # Add / Edit / Delete / List
-    │   │   ├── TransactionServlet.java  # Add / Search
-    │   │   ├── LoanServlet.java         # Manage (CRUD)
-    │   │   ├── NetBankingLoginServlet.java
-    │   │   ├── CustomerLoginServlet.java
-    │   │   ├── CustomerMvcServlet.java  # Account-details CRUD (US004/US005)
-    │   │   ├── CollectionsServlet.java  # Module 7 collections demo
-    │   │   ├── FundTransferServlet.java
-    │   │   ├── BalanceInquiryServlet.java
-    │   │   └── DBQueriesServlet.java    # Module 8 PL/SQL-style operations
-    │   └── util/
-    │       ├── DBUtil.java              # SQLite connection + schema bootstrap + demo data
-    │       └── SessionFilter.java       # Session-guard filter
-    └── webapp/
-        ├── index.jsp                    # Landing page
-        ├── css/style.css
-        ├── WEB-INF/
-        │   ├── web.xml
-        │   └── lib/                     # Place sqlite-jdbc-<ver>.jar here at deploy time
-        └── jsp/
-            ├── header.jsp, footer.jsp
-            ├── home.jsp
-            ├── employee_register.jsp / employee_register_success.jsp / employee_login.jsp
-            ├── customer_add.jsp / customer_list.jsp / customer_edit.jsp / customer_delete.jsp
-            ├── transaction_add.jsp / transaction_search.jsp
-            ├── loan_manage.jsp
-            ├── netbanking_login.jsp / netbanking_login_jsp.jsp / customer_login.jsp
-            ├── customer_mvc_list.jsp / customer_mvc_form.jsp
-            ├── collections_demo.jsp / fund_transfer.jsp / balance_inquiry.jsp
-            ├── db_queries.jsp
-            └── error_404.jsp / error_500.jsp
+├── .project                            # Eclipse project descriptor
+├── .classpath                          # Eclipse Java + Web Container classpath
+├── .settings/                          # Eclipse facet / compiler settings
+│   ├── org.eclipse.jdt.core.prefs
+│   ├── org.eclipse.jst.common.project.facet.core.prefs
+│   ├── org.eclipse.wst.common.component
+│   └── org.eclipse.wst.common.project.facet.core.xml
+├── README.md  CHANGELOG.md  .gitignore
+├── src/                                # Java sources (compiled to build/classes)
+│   ├── model/                          # POJOs + BankAccount hierarchy
+│   ├── dao/                            # JDBC DAOs
+│   ├── servlet/                        # Controllers
+│   └── util/                           # DBUtil + SessionFilter
+└── WebContent/                         # Web Application Root
+    ├── index.jsp                       # Landing page (redirects by session)
+    ├── css/style.css
+    ├── jsp/                            # All view templates incl. error pages
+    │   ├── header.jsp / footer.jsp
+    │   ├── home.jsp
+    │   ├── employee_*.jsp / customer_*.jsp / transaction_*.jsp / loan_*.jsp
+    │   ├── netbanking_*.jsp / customer_login.jsp / customer_mvc_*.jsp
+    │   ├── collections_demo.jsp / fund_transfer.jsp / balance_inquiry.jsp
+    │   ├── db_queries.jsp
+    │   └── error_404.jsp / error_500.jsp
+    └── WEB-INF/
+        ├── web.xml                     # Servlet / filter / error-page mappings
+        └── lib/                        # <-- drop sqlite-jdbc-<ver>.jar here
+                                        #     (and jstl-1.2.jar if your Tomcat
+                                        #      doesn't already bundle JSTL)
 ```
 
-## Build & Run
+## How to Build & Deploy
 
-### Option A: Maven (recommended)
+### Option A - Import into Eclipse
+
+1. **File -> Import -> Existing Projects into Workspace** -> select this folder.
+2. Make sure **Apache Tomcat v9.0** is registered as a Targeted Runtime
+   (`Project -> Properties -> Targeted Runtimes`). The `.classpath` already
+   references it, so the Servlet/JSP APIs resolve automatically.
+3. Drop these JARs into `WebContent/WEB-INF/lib/`:
+   - `sqlite-jdbc-3.45.x.jar` (download from
+     [https://github.com/xerial/sqlite-jdbc](https://github.com/xerial/sqlite-jdbc))
+   - `jstl-1.2.jar` (only if your Tomcat install does not bundle JSTL)
+4. Right-click the project -> **Run As -> Run on Server** -> Tomcat 9.
+
+### Option B - Build a WAR by hand (no IDE)
 
 ```bash
-mvn clean package
-# -> target/BankingManagementSystem.war
+# 1. Compile the Java sources into WebContent/WEB-INF/classes
+mkdir -p WebContent/WEB-INF/classes
+javac -d WebContent/WEB-INF/classes \
+      -cp "WebContent/WEB-INF/lib/*:$CATALINA_HOME/lib/servlet-api.jar:$CATALINA_HOME/lib/jsp-api.jar" \
+      $(find src -name "*.java")
+
+# 2. Bundle into a war (run from inside WebContent/)
+cd WebContent
+jar -cvf ../BankingManagementSystem.war .
+cd ..
+
+# 3. Drop BankingManagementSystem.war into $CATALINA_HOME/webapps/ and start Tomcat
 ```
 
-Drop the war into `$CATALINA_HOME/webapps/` and start Tomcat 9. Open
-`http://localhost:8080/BankingManagementSystem/`.
-
-### Option B: Manual (no Maven)
-
-1. Download `sqlite-jdbc-3.45.x.jar` and place it under
-   `src/main/webapp/WEB-INF/lib/`.
-2. Compile `.java` files into `WEB-INF/classes/` keeping the package
-   structure (`model`, `dao`, `servlet`, `util`).
-3. Zip the contents of `src/main/webapp/` into a `.war`.
-4. Deploy to Tomcat 9.
+Then open `http://localhost:8080/BankingManagementSystem/`.
 
 ## Database
 
@@ -99,7 +89,7 @@ Drop the war into `$CATALINA_HOME/webapps/` and start Tomcat 9. Open
 
 ## Default Demo Login
 
-After first startup, log in with any seeded employee:
+After the first request hits any servlet, log in with any seeded employee:
 
 | Employee ID | Password   |
 |-------------|------------|
@@ -112,9 +102,9 @@ After first startup, log in with any seeded employee:
 | Module | Feature                                    | Endpoints                                            |
 |--------|--------------------------------------------|------------------------------------------------------|
 | 1      | Employee Registration / Login              | `/empRegister`, `/empLogin`                          |
-| 2      | Customer CRUD                              | `/customer?action=add|list|edit|delete`              |
-| 3      | Transactions                               | `/transaction?action=add|search`                     |
-| 4      | Loan management                            | `/loan?action=add|list|edit|delete`                  |
+| 2      | Customer CRUD                              | `/customer?action=add\|list\|edit\|delete`           |
+| 3      | Transactions                               | `/transaction?action=add\|search`                    |
+| 4      | Loan management                            | `/loan?action=add\|list\|edit\|delete`               |
 | 5      | NetBanking login (Servlet + JSP)           | `/netbankingLogin`, `/jsp/netbanking_login_jsp.jsp`  |
 | 5      | Customer login                             | `/customerLogin`                                     |
 | 6      | Customer Registration MVC                  | `/customerMvc?action=...`                            |

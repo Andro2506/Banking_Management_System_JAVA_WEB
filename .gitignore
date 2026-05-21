@@ -1,17 +1,17 @@
-# Build output
-target/
+# Build output (Eclipse compiles into build/classes which is also the
+# project's runtime classpath via WebContent/WEB-INF/classes - keep the
+# directory unversioned).
 build/
+bin/
 out/
-*.war
+target/
 *.class
+*.war
 
-# IDE
+# IDE - keep .project / .classpath / .settings/ so others can import the
+# Dynamic Web Project, but ignore IntelliJ noise.
 .idea/
 *.iml
-.project
-.classpath
-.settings/
-.vscode/
 
 # SQLite runtime files
 *.db
@@ -21,6 +21,3 @@ banking.db
 # OS
 .DS_Store
 Thumbs.db
-
-# Local stubs / scratch
-.stubs/
