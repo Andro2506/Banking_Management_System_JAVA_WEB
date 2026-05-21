@@ -1,0 +1,26 @@
+# Build output
+target/
+build/
+out/
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# SQLite runtime files
+*.db
+*.db-journal
+banking.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local stubs / scratch
+.stubs/

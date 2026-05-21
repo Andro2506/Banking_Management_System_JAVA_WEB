@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>BankingManagementSystem</display-name>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ========== Module 1 - Employee ========== -->
+    <servlet>
+        <servlet-name>EmployeeRegister</servlet-name>
+        <servlet-class>servlet.EmployeeRegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EmployeeRegister</servlet-name>
+        <url-pattern>/empRegister</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EmployeeLogin</servlet-name>
+        <servlet-class>servlet.EmployeeLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EmployeeLogin</servlet-name>
+        <url-pattern>/empLogin</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Logout</servlet-name>
+        <servlet-class>servlet.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Logout</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 2 - Customer CRUD ========== -->
+    <servlet>
+        <servlet-name>Customer</servlet-name>
+        <servlet-class>servlet.CustomerServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Customer</servlet-name>
+        <url-pattern>/customer</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 3 - Transactions ========== -->
+    <servlet>
+        <servlet-name>Transaction</servlet-name>
+        <servlet-class>servlet.TransactionServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Transaction</servlet-name>
+        <url-pattern>/transaction</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 4 - Loan ========== -->
+    <servlet>
+        <servlet-name>Loan</servlet-name>
+        <servlet-class>servlet.LoanServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Loan</servlet-name>
+        <url-pattern>/loan</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 5 - NetBanking ========== -->
+    <servlet>
+        <servlet-name>NetBankingLogin</servlet-name>
+        <servlet-class>servlet.NetBankingLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>NetBankingLogin</servlet-name>
+        <url-pattern>/netbankingLogin</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CustomerLogin</servlet-name>
+        <servlet-class>servlet.CustomerLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CustomerLogin</servlet-name>
+        <url-pattern>/customerLogin</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 6 - Customer Registration MVC ========== -->
+    <servlet>
+        <servlet-name>CustomerMvc</servlet-name>
+        <servlet-class>servlet.CustomerMvcServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CustomerMvc</servlet-name>
+        <url-pattern>/customerMvc</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 7 - Banking Logic ========== -->
+    <servlet>
+        <servlet-name>Collections</servlet-name>
+        <servlet-class>servlet.CollectionsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Collections</servlet-name>
+        <url-pattern>/collections</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>FundTransfer</servlet-name>
+        <servlet-class>servlet.FundTransferServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FundTransfer</servlet-name>
+        <url-pattern>/fundTransfer</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>BalanceInquiry</servlet-name>
+        <servlet-class>servlet.BalanceInquiryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BalanceInquiry</servlet-name>
+        <url-pattern>/balanceInquiry</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Module 8 - DB Queries ========== -->
+    <servlet>
+        <servlet-name>DBQueries</servlet-name>
+        <servlet-class>servlet.DBQueriesServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DBQueries</servlet-name>
+        <url-pattern>/dbQueries</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== Session-guard filter ========== -->
+    <filter>
+        <filter-name>SessionFilter</filter-name>
+        <filter-class>util.SessionFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>SessionFilter</filter-name>
+        <url-pattern>/customer</url-pattern>
+        <url-pattern>/transaction</url-pattern>
+        <url-pattern>/loan</url-pattern>
+        <url-pattern>/customerMvc</url-pattern>
+        <url-pattern>/collections</url-pattern>
+        <url-pattern>/fundTransfer</url-pattern>
+        <url-pattern>/balanceInquiry</url-pattern>
+        <url-pattern>/dbQueries</url-pattern>
+        <url-pattern>/jsp/home.jsp</url-pattern>
+        <url-pattern>/jsp/customer_*.jsp</url-pattern>
+        <url-pattern>/jsp/transaction_*.jsp</url-pattern>
+        <url-pattern>/jsp/loan_*.jsp</url-pattern>
+    </filter-mapping>
+
+    <!-- ========== Custom error pages ========== -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/jsp/error_404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/jsp/error_500.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/jsp/error_500.jsp</location>
+    </error-page>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+</web-app>

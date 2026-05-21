@@ -1,0 +1,22 @@
+/* Banking Management System - small custom layer on top of Bootstrap 5 */
+
+body {
+    background: #f5f7fb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.container, .container-fluid { flex: 1 0 auto; }
+
+.card { border-radius: 12px; }
+.card .card-body h5 { font-weight: 600; }
+
+.table thead.table-dark th { font-weight: 500; letter-spacing: .25px; }
+
+.alert { border-radius: 10px; }
+
+.text-success { font-weight: 600; }
+
+.btn { border-radius: 8px; }
+
+.navbar-brand strong { letter-spacing: 1px; }

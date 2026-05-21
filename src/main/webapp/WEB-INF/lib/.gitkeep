@@ -1,0 +1,2 @@
+Place sqlite-jdbc-<version>.jar here for non-Maven deployment.
+Maven users: dependency is declared in pom.xml.
