@@ -5,6 +5,23 @@
         <h2>Customers</h2>
         <a class="btn btn-primary" href="${ctx}/customer?action=addForm">+ Add Customer</a>
     </div>
+    <c:set var="flashSuccess" value="${sessionScope.flash_success}"/>
+    <c:set var="flashError"   value="${sessionScope.flash_error}"/>
+    <c:if test="${not empty flashSuccess}">
+        <c:remove var="flash_success" scope="session"/>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            ${flashSuccess}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <script>window.addEventListener('DOMContentLoaded', function () { alert('${flashSuccess}'); });</script>
+    </c:if>
+    <c:if test="${not empty flashError}">
+        <c:remove var="flash_error" scope="session"/>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            ${flashError}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </c:if>
     <c:if test="${not empty success}">
         <div class="alert alert-success">${success}</div>
         <script>window.addEventListener('DOMContentLoaded', function () { alert('${success}'); });</script>
